@@ -1,0 +1,283 @@
+
+
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Study Companion Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee2b6c",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221016",
+                        "soft-pink": "#f3e7eb",
+                        "text-dark": "#1b0d12",
+                        "text-muted": "#9a4c66",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-dark dark:text-white font-display">
+<div class="flex min-h-screen w-full overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden lg:flex w-72 flex-col border-r border-soft-pink dark:border-gray-800 bg-white dark:bg-gray-900 sticky top-0 h-screen overflow-y-auto z-10">
+<div class="flex flex-col h-full justify-between p-6">
+<div class="flex flex-col gap-8">
+<!-- Branding/Profile -->
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 shadow-sm border-2 border-primary" data-alt="Profile picture of Sarah smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCw131l6sO_TC3Gdde7zgkTrCZGzIQhGfuN9uHuW7KHB1gGouXXVxBu-Ss9zaxtlOrAhN3EdOHuLjeuO-S7v8U7nK79sgwaVPbBkGpdvgQwa2vekFfPLmB_NBmOGQFu4IRoFyYoKYAFuXqcNIIpgZOVZUsWA6fCqpPMo_w0zU7gqXclAA65-i_JkJb65Hglqtw0ybivLLRCfDnPN5a2xqXQSmeD9Cnk-VVSbKX5C1Vx8kUAMhyNsESE4tw3m9eK47HBFTgjoF2vHQ");'>
+</div>
+<div class="flex flex-col">
+<h1 class="text-text-dark dark:text-white text-lg font-bold leading-tight">Sarah</h1>
+<p class="text-primary text-sm font-medium">Student • Pro</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined fill-1">dashboard</span>
+<span class="text-sm font-bold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-text-dark dark:text-gray-300 hover:bg-soft-pink dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">folder_open</span>
+<span class="text-sm font-medium">My Documents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-text-dark dark:text-gray-300 hover:bg-soft-pink dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">smart_toy</span>
+<span class="text-sm font-medium">AI Chat Buddy</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-text-dark dark:text-gray-300 hover:bg-soft-pink dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">calendar_month</span>
+<span class="text-sm font-medium">Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-text-dark dark:text-gray-300 hover:bg-soft-pink dark:hover:bg-gray-800 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Actions -->
+<div class="flex flex-col gap-4">
+<div class="p-4 rounded-xl bg-soft-pink/50 dark:bg-gray-800 border border-soft-pink dark:border-gray-700">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-lg">bolt</span>
+<span class="text-sm font-bold text-text-dark dark:text-white">Daily Goal</span>
+</div>
+<div class="w-full bg-white dark:bg-gray-700 rounded-full h-2 mb-2">
+<div class="bg-primary h-2 rounded-full" style="width: 70%"></div>
+</div>
+<p class="text-xs text-text-muted dark:text-gray-400">70% completed today!</p>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-shadow">
+                    Upgrade Plan
+                </button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto bg-background-light dark:bg-background-dark">
+<!-- Mobile Header -->
+<div class="lg:hidden flex items-center justify-between p-4 bg-white dark:bg-gray-900 border-b border-soft-pink dark:border-gray-800 sticky top-0 z-20">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAH_1l4kG78McpTEoX1Ng-MZ5AKgoiQphNYzPX_VlUM-vHvRdR4Iihb-lf6dSZenFO2g6bUFpB7oNctK0DPmxaOpoMgm-tMzShD8h8c_5i0Ue-egHM03IeDdeXRBMhTyrhacTpkIr9tGMKKp9F6ty0M_HcoC6UBAhTQs_FeXLvgYJgRHRDG5XTosRjYLgO--K1nxF0VYwNqOeaNyA5x74z9xLUFIIRZFbC5tGSYcDveT-ZQLToAGYlj_3BsOX2XWU4EXRG83z--7Q");'></div>
+<span class="font-bold text-lg">Sarah</span>
+</div>
+<button class="p-2 text-text-dark dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<div class="flex-1 w-full max-w-7xl mx-auto p-4 md:p-8 lg:p-10 flex flex-col gap-8">
+<!-- Page Heading -->
+<header class="flex flex-wrap justify-between items-end gap-4 animate-fade-in">
+<div class="flex flex-col gap-2">
+<h1 class="text-text-dark dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-tight">
+                        Good Morning, Sarah ✨
+                    </h1>
+<p class="text-text-muted dark:text-gray-400 text-lg font-medium">
+                        You're doing great! Let's crush today's goals.
+                    </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center size-10 rounded-full bg-white dark:bg-gray-800 border border-soft-pink dark:border-gray-700 text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center gap-2 h-10 px-4 bg-white dark:bg-gray-800 border border-soft-pink dark:border-gray-700 rounded-xl text-text-dark dark:text-white text-sm font-bold hover:bg-soft-pink dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+<span class="hidden sm:inline">Edit Profile</span>
+</button>
+</div>
+</header>
+<!-- Stats Section -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-soft-pink dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary/10 rounded-xl">
+<span class="material-symbols-outlined text-primary">timer</span>
+</div>
+<span class="text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30 px-2 py-1 rounded-lg text-xs font-bold">+10%</span>
+</div>
+<p class="text-text-muted dark:text-gray-400 font-medium text-sm">Hours Studied</p>
+<p class="text-text-dark dark:text-white text-3xl font-bold mt-1">4.5h</p>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-soft-pink dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl">
+<span class="material-symbols-outlined text-blue-500">quiz</span>
+</div>
+<span class="text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30 px-2 py-1 rounded-lg text-xs font-bold">+2%</span>
+</div>
+<p class="text-text-muted dark:text-gray-400 font-medium text-sm">Quizzes Aced</p>
+<p class="text-text-dark dark:text-white text-3xl font-bold mt-1">12</p>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-soft-pink dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-orange-50 dark:bg-orange-900/20 rounded-xl">
+<span class="material-symbols-outlined text-orange-500">local_fire_department</span>
+</div>
+<span class="text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30 px-2 py-1 rounded-lg text-xs font-bold">+1 Day</span>
+</div>
+<p class="text-text-muted dark:text-gray-400 font-medium text-sm">Current Streak</p>
+<p class="text-text-dark dark:text-white text-3xl font-bold mt-1">5 Days</p>
+</div>
+</section>
+<!-- Main Action Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Upload / Hero Area -->
+<div class="lg:col-span-2 flex flex-col">
+<div class="relative flex flex-col justify-end overflow-hidden rounded-3xl min-h-[320px] p-8 shadow-md group">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Aesthetic study desk with laptop and pink stationery" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOWl7fNb5A8_JKhKqaxmtQ7Ylkou_PWBKki3ybva0pot-NKO0B1sN0zYLQPJlkcZbPnHrSaqW6m9xZyrW38OJey5I6LObSEqxn_VoNu3wZuzvbVfvTXjoSPyrkGrYf9eOp9_GwX-naPqkluRVMzwiXos-xMNGG0IioYpc_l8Q9uLtg1zLyijXK9pOCI9nt77BqTRBF760NO61QvvmlkOpWmTTF02vEW-p_CHra7lhVAMH3ylAG1s2LeMHDY6ds_JuoFAYkYnNQdg");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+<div class="relative z-10 flex flex-col gap-4 items-start">
+<div class="bg-white/20 backdrop-blur-md border border-white/30 px-3 py-1 rounded-full text-white text-xs font-bold uppercase tracking-wider">
+                                Quick Upload
+                             </div>
+<h2 class="text-white text-3xl md:text-4xl font-black leading-tight tracking-tight max-w-lg">
+                                Ready to ace that test? Drop your notes here!
+                             </h2>
+<p class="text-white/90 text-sm md:text-base font-medium max-w-md">
+                                Upload PDFs, slides, or handwritten lecture notes. We'll generate summaries and quizzes instantly.
+                             </p>
+<button class="mt-2 flex items-center gap-2 h-12 px-6 bg-primary hover:bg-primary/90 text-white text-base font-bold rounded-xl transition-all hover:translate-y-[-2px] shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span>Upload Documents</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Chat / Quick Assistant -->
+<div class="lg:col-span-1 flex flex-col gap-4">
+<div class="bg-white dark:bg-gray-800 rounded-3xl p-6 border border-soft-pink dark:border-gray-700 shadow-sm flex flex-col h-full">
+<div class="flex items-center gap-3 mb-4">
+<div class="size-10 rounded-full bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div>
+<h3 class="font-bold text-text-dark dark:text-white">AI Study Buddy</h3>
+<p class="text-xs text-green-500 font-medium flex items-center gap-1">
+<span class="size-2 rounded-full bg-green-500 animate-pulse"></span> Online
+                                 </p>
+</div>
+</div>
+<!-- Chat Area Preview -->
+<div class="flex-1 overflow-y-auto mb-4 space-y-3 min-h-[150px]">
+<div class="flex gap-2">
+<div class="bg-soft-pink dark:bg-gray-700 rounded-2xl rounded-tl-none p-3 text-sm text-text-dark dark:text-gray-200 max-w-[85%]">
+                                    Hi Sarah! 👋 I noticed you have a Biology exam coming up. Want to review some flashcards?
+                                </div>
+</div>
+</div>
+<!-- Composer -->
+<div class="mt-auto">
+<div class="relative">
+<input class="w-full h-12 pl-4 pr-12 rounded-xl bg-background-light dark:bg-gray-900 border-none focus:ring-2 focus:ring-primary text-sm" placeholder="Ask a question..." type="text"/>
+<button class="absolute right-2 top-2 size-8 bg-primary text-white rounded-lg flex items-center justify-center hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Documents Section -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold text-text-dark dark:text-white">Recent Documents</h3>
+<a class="text-primary text-sm font-bold hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Doc 1 -->
+<div class="group flex flex-col gap-3 p-4 bg-white dark:bg-gray-800 rounded-2xl border border-soft-pink dark:border-gray-700 hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-500 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">description</span>
+</div>
+<button class="text-gray-300 hover:text-text-dark dark:hover:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div>
+<h4 class="font-bold text-text-dark dark:text-white truncate">Biology_Chapter_4.pdf</h4>
+<p class="text-xs text-text-muted mt-1">Edited 2 hours ago</p>
+</div>
+</div>
+<!-- Doc 2 -->
+<div class="group flex flex-col gap-3 p-4 bg-white dark:bg-gray-800 rounded-2xl border border-soft-pink dark:border-gray-700 hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="p-3 rounded-xl bg-orange-50 dark:bg-orange-900/20 text-orange-500 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">slideshow</span>
+</div>
+<button class="text-gray-300 hover:text-text-dark dark:hover:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div>
+<h4 class="font-bold text-text-dark dark:text-white truncate">History Presentation</h4>
+<p class="text-xs text-text-muted mt-1">Edited yesterday</p>
+</div>
+</div>
+<!-- Doc 3 -->
+<div class="group flex flex-col gap-3 p-4 bg-white dark:bg-gray-800 rounded-2xl border border-soft-pink dark:border-gray-700 hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-start justify-between">
+<div class="p-3 rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-500 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">history_edu</span>
+</div>
+<button class="text-gray-300 hover:text-text-dark dark:hover:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div>
+<h4 class="font-bold text-text-dark dark:text-white truncate">Literature Notes</h4>
+<p class="text-xs text-text-muted mt-1">Edited 3 days ago</p>
+</div>
+</div>
+<!-- Add New -->
+<div class="flex flex-col gap-3 p-4 bg-soft-pink/30 dark:bg-gray-800/50 rounded-2xl border border-dashed border-primary/30 hover:bg-soft-pink/60 transition-all cursor-pointer items-center justify-center min-h-[140px]">
+<div class="size-10 rounded-full bg-white dark:bg-gray-700 flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined">add</span>
+</div>
+<p class="text-sm font-bold text-primary">New Document</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>
